@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeneScope · Breast cancer gene expression</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect width="34" height="34" rx="10" fill="#6346dc" stroke="none"/><g transform="rotate(36 17 17)"><path d="M10 5C10 18 24 16 24 29M24 5C24 18 10 16 10 29M11 8H23M14 13H20M14 21H20M11 26H23"/></g></svg>GeneScope</strong>
+<button id="guide">ⓘ &nbsp; Quick guide</button><button class="primary" id="upload"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 12V2M4 7L9 2L14 7M2 11V16H16V11"/></svg>Load GEO2R file</button>
+<input hidden type="file" id="file" accept=".csv,.tsv,.txt"></nav></header>
+<main>
+<h1>Breast cancer gene expression</h1>
+<div class="line"><span id="source"></span><span id="comparison"></span><button hidden id="demo">Restore demo</button><small>Research only · Not for diagnosis</small></div>
+<div role="alert" id="notice"></div>
+<section id="stats"></section>
+<section class="filters">
+<label class="search">Search genes<input type="search" id="query" placeholder="Gene symbol, name or ID"></label>
+<label>Adjusted p ≤<input type="number" min="0" max="1" step="any" id="p" value="0.05"></label>
+<label>|log₂ FC| ≥<input type="number" min="0" step="any" id="fc" value="1"></label>
+<label>Show<select id="show"><option>All results</option><option>Significant</option><option>Upregulated</option><option>Downregulated</option><option>Below cutoff</option></select></label>
+<button id="reset">↺ &nbsp;Reset</button></section>
+<div id="plots">
+<article><h2>Volcano plot</h2><div class="legend"><i></i> Upregulated <i></i> Downregulated <i></i> Below cutoff</div><canvas id="volcano" aria-label="Log2 fold change versus negative log10 adjusted p. Values available in results table."></canvas></article>
+<article><h2>Top genes</h2>Largest absolute log₂ fold changes<canvas id="bars" aria-label="Top ten rows by magnitude of log2 fold change"></canvas></article></div>
+<article><div class="line"><h2>Gene results</h2><span id="count"></span></div>
+<div class="scroll"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+<div class="line pages"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></article>
+<footer>Files stay in this browser tab. No data is uploaded. · Research use only</footer>
+</main>
+<dialog><h2>Quick guide</h2>
+<p>Start with the simulated tumor vs normal comparison or load one two-group GEO2R results file. Choose “Download full table” in GEO2R. CSV and tab-separated text both work.</p>
+<p><b>Log₂ fold change</b> shows direction and size. +1 means twice as high and −1 means half as high in the numerator group. Check your comparison order.</p>
+<p><b>Adjusted p</b> accounts for multiple tests. Smaller values appear higher in the volcano plot. Zero values are plotted at 10⁻³⁰⁰.</p>
+<p>Both cutoffs must pass for a nonzero change to count as up or down. “All results” keeps the gray points visible. Choose “Significant” to hide them. Counts cover the whole file, including repeated genes.</p>
+<p>Hover or tap a mark for values. Select a table heading to sort. See README.md for file formats and limitations.</p><form method="dialog"><button class="primary">Got it</button></form></dialog>
+<div hidden id="tip"></div>
+<script src="data.js"></script><script src="app.js"></script></html>
